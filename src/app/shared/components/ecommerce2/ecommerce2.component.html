@@ -1,0 +1,69 @@
+
+
+<mat-card>
+    <h2>
+        E-Commerce Product Review Form 2
+    </h2>
+
+    <form #ecom2="ngForm" (ngSubmit)="OnSubmit()">
+
+        <div class="form-group">
+            <label for="cname">Custromer Name</label>
+            <input type="text" name="cname" title="cname" ngModel required #cname="ngModel" class="form-control">
+
+            <strong class="text-danger" *ngIf="cname.touched && cname.hasError('required')">
+                customer name is required 
+            </strong>
+        </div>
+
+        <div class="form-group">
+            <label for="pname">Product Name</label>
+            <input type="text" name="pname" title="pnmae" ngModel required #pname="ngModel" class="form-control">
+
+            <strong class="text-danger" *ngIf="pname.touched && pname.hasError('required')">
+                Product Name is required 
+            </strong>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <mat-checkbox class="ml-3" name="rating" required ngModel #rating="ngModel">1</mat-checkbox>
+            <mat-checkbox class="ml-3" name="rating" required ngModel #rating="ngModel">2</mat-checkbox>
+            <mat-checkbox class="ml-3" name="rating" required ngModel #rating="ngModel">3</mat-checkbox>
+            <mat-checkbox class="ml-3" name="rating" required ngModel #rating="ngModel">4</mat-checkbox>
+            <mat-checkbox class="ml-3" name="rating" required ngModel #rating="ngModel">5</mat-checkbox>
+
+            <div class="text-danger" *ngIf="rating.touched && rating.hasError('required')">
+                Rating is required 
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="title">Review Title</label>
+            <input type="text" name="title" title="title" ngModel required #title="ngModel" class="form-control" minlength="5">
+
+            <strong class="text-danger" *ngIf="title.touched && title.hasError('required')">
+                Review title is requried 
+            </strong>
+
+            <strong class="text-danger" *ngIf="title.hasError('minlength')">
+                 Review Title minimum 5 characters
+            </strong>
+        </div>
+
+        <div class="form-group">
+            <label for="description"> Review Description</label>
+            <input type="text" name="description" title="description" ngModel required #description="ngModel" class="form-control" minlength="30">
+
+            <strong class="text-danger" *ngIf="description.touched && description.hasError('required')">
+                Review description is required 
+            </strong>
+
+            <strong class="text-danger" *ngIf="description.hasError('minlength')">
+                • Description minimum 30 characters
+            </strong>
+        </div>
+
+        <button mat-raised-button color="primary" class="w-100" [disabled]="ecom2.invalid">Review Submit</button>
+    </form>
+</mat-card>
